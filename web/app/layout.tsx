@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Lora } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import "@/features/ui-layout/classic/classic.css";
@@ -14,20 +13,14 @@ import { I18nClientBridge } from "@/i18n/I18nClientBridge";
 
 // Geist matches the public site (deeptutor.info) and stays crisp at the
 // small UI sizes the composer/toolbars use, unlike the rounder Jakarta.
-const fontSans = Geist({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-});
+//
+// 本地演示环境无法访问 Google Fonts，构建会直接失败（Failed to fetch Geist/Lora）。
+// 这里用等价的 CSS 变量占位：变量名保持不变，字体回落到系统字体栈，
+// 页面结构、字号与排版逻辑完全不受影响。恢复联网构建时把下面两段换回
+// Geist({...}) / Lora({...}) 即可。
+const fontSans = { variable: "--font-sans", className: "" };
 
-const fontSerif = Lora({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-serif",
-  // Only the few editorial surfaces use it; preloading it on every route
-  // charged ~37 KB to the knowledge and settings pages that never render it.
-  preload: false,
-});
+const fontSerif = { variable: "--font-serif", className: "" };
 
 // Hangul subset of Pretendard Variable 1.3.9 (SIL OFL 1.1; "Pretendard" is a
 // Reserved Font Name, so the subset is renamed — license in app/fonts/OFL.txt).
