@@ -47,12 +47,13 @@ async def run_one(
     # 命名类要求要按后者判，否则一定会误判。
     submission_name = _gold_submission_name(requirement_path.parent) or submission_path.name
 
-    if mode == "baseline":
+    if mode in ("baseline", "single-evidence"):
         report, dropped = await run_baseline(
             requirement_text,
             submission_text,
             submission_name=submission_name,
             assignment_id=case_id,
+            with_evidence=(mode == "single-evidence"),
         )
         result = CheckResult(
             report=report, markdown=render_markdown(report), rubric=report.rubric,
@@ -129,9 +130,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=None, help="只跑前 N 个 case")
     parser.add_argument(
         "--mode",
-        choices=("two-stage", "baseline"),
+        choices=("two-stage", "baseline", "single-evidence"),
         default="two-stage",
-        help="two-stage=抽取/定位/判定三段式；baseline=单段 prompt 对照",
+        help="two-stage=抽取/定位/判定三段式；baseline=单段 prompt 对照；single-evidence=单段但要求给证据",
     )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
